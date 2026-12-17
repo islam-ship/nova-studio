@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --nova-black: #09090B;
+    --nova-obsidian: #121110;
+    --nova-cream: #F5EFE6;
+    --nova-cream-soft: #FAF6F0;
+    --nova-orange: #E85D04;
+    --nova-orange-bright: #FF6B1A;
+
+    --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: #F5EFE6;
+    background-color: #09090B;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Studio Hero Entrance (compositor-only) */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Smooth Page Switch Transition */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Modal & Drawer Entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Lightweight GPU-composited 3D CSS floating & orbital rings */
+@keyframes cssFloat3D {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(8deg) rotateY(-10deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateX(-6deg) rotateY(10deg);
+  }
+}
+
+@keyframes ringSpinSlow {
+  from {
+    transform: rotate3d(1, 0.7, 0.2, 0deg);
+  }
+  to {
+    transform: rotate3d(1, 0.7, 0.2, 360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate3d(-0.8, 1, 0.3, 360deg);
+  }
+  to {
+    transform: rotate3d(-0.8, 1, 0.3, 0deg);
+  }
+}
+
+.animate-hero-in {
+  animation: heroFadeUp 0.65s var(--ease-studio) both;
+}
+
+.animate-hero-in-delay-1 {
+  animation: heroFadeUp 0.7s var(--ease-studio) 0.08s both;
+}
+
+.animate-hero-in-delay-2 {
+  animation: heroFadeUp 0.7s var(--ease-studio) 0.16s both;
+}
+
+.animate-hero-in-delay-3 {
+  animation: heroFadeUp 0.8s var(--ease-studio) 0.24s both;
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.42s var(--ease-studio) both;
+}
+
+.animate-modal-backdrop {
+  animation: modalFadeIn 0.24s ease-out both;
+}
+
+.animate-modal-panel {
+  animation: modalPanelIn 0.36s var(--ease-studio) both;
+}
+
+.animate-css-float-3d {
+  transform-style: preserve-3d;
+  animation: cssFloat3D 7.5s ease-in-out infinite;
+}
+
+.animate-ring-orbit {
+  animation: ringSpinSlow 22s linear infinite;
+}
+
+.animate-ring-orbit-reverse {
+  animation: ringSpinReverse 28s linear infinite;
+}
+
+/* Scroll-triggered reveal transitions (IntersectionObserver + compositor-only) */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.68s var(--ease-studio),
+    transform 0.68s var(--ease-studio);
+}
+
+.reveal-heading {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.78s var(--ease-studio),
+    transform 0.78s var(--ease-studio);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 640px) {
+  .reveal-base,
+  .reveal-heading {
+    transform: translate3d(0, 12px, 0);
+    transition-duration: 0.52s;
+  }
+}
+
+/* Tactile studio button micro-interactions */
+.btn-studio {
+  transition:
+    transform 0.22s var(--ease-studio),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.26s var(--ease-studio);
+}
+
+.btn-studio:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+.btn-studio:active {
+  transform: translate3d(0, 0, 0) scale(0.975);
+}
+
+@media (hover: none) {
+  .btn-studio:hover {
+    transform: none;
+  }
+}
+
+/* Subtle section transition bridges */
+.section-bridge-dark-to-cream {
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(232, 93, 4, 0.06) 100%);
+}
+
+/* Prevent horizontal overflow without clipping sticky/IntersectionObserver calculations */
+.perf-section {
+  overflow-x: clip;
+}
+
+.perspective-stage {
+  perspective: 1000px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-hero-in-delay-1,
+  .animate-hero-in-delay-2,
+  .animate-hero-in-delay-3,
+  .animate-page-enter,
+  .animate-modal-backdrop,
+  .animate-modal-panel,
+  .animate-css-float-3d,
+  .animate-ring-orbit,
+  .animate-ring-orbit-reverse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-base,
+  .reveal-heading,
+  .reveal-fade {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-studio,
+  .btn-studio:hover,
+  .btn-studio:active {
+    transform: none !important;
+    transition: none !important;
+  }
+}

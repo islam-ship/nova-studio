@@ -1,0 +1,6 @@
+{
+  "name": "NOVA STUDIO",
+  "description": "Custom web design agency crafting minimal, high-performing websites for restaurants, cafes, local businesses, online stores, and personal brands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
